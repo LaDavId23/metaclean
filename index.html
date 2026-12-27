@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MetaClean">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>MetaClean</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-180.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MetaClean</h1>
+      <button id="clear" class="quiet" type="button" hidden>Очистити список</button>
+    </header>
+
+    <section id="empty" class="empty">
+      <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+        <rect x="6" y="10" width="36" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="17" cy="20" r="3.5" fill="currentColor"/>
+        <path d="M8 34l10-9 7 6 6-5 9 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <h2>Виберіть фото або відео</h2>
+      <p>Службові дані буде прибрано, а чисту копію можна зберегти. Оригінали лишаються як є.</p>
+    </section>
+
+    <ul id="list" class="list" hidden></ul>
+
+    <label class="pick">
+      <input id="picker" type="file" accept="image/*,video/*" multiple>
+      <span>Вибрати файли</span>
+    </label>
+
+    <p class="privacy">Усе відбувається на цьому пристрої. Файли нікуди не надсилаються, сторінка працює й без інтернету.</p>
+
+    <details>
+      <summary>Що прибирається</summary>
+      <ul>
+        <li><b>JPEG, PNG, WebP, HEIC, AVIF</b>: EXIF, геолокація, XMP, IPTC, C2PA (Content Credentials), текстові блоки з параметрами генерації, коментарі. Саме зображення не перетискається.</li>
+        <li><b>Відео MP4 і MOV</b>: теги файлу, геолокація, XMP, C2PA, дати створення, службові доріжки. Відео й звук не перекодовуються.</li>
+        <li><b>Інші формати</b> (TIFF, GIF, BMP та інші): зображення перезаписується як JPEG з якістю 95%.</li>
+      </ul>
+      <p>Не прибираються видимі логотипи на кадрі та невидимі водяні знаки в самих пікселях (наприклад, SynthID).</p>
+    </details>
+
+    <details>
+      <summary>Поради для iPhone</summary>
+      <ul>
+        <li>Щоб відкривати як застосунок: у Safari натисніть «Поділитися» → «На початковий екран».</li>
+        <li>Під час вибору з «Фото» Safari може сам перекодувати знімок або стиснути відео. Щоб обробити оригінал без змін, у вікні вибору натисніть «Параметри» й виберіть поточний формат, або беріть файл через «Файли».</li>
+        <li>Кнопка «Зберегти» відкриває меню «Поділитися»: виберіть «Зберегти зображення» або «Зберегти відео», і копія з'явиться в галереї.</li>
+      </ul>
+    </details>
+  </main>
+
+  <div id="bar" class="bar" hidden>
+    <button id="save-all" class="primary" type="button"></button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
